@@ -1,0 +1,45 @@
+{
+  "name": "qictok-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "QICTOK API: plug-and-play modules (auth, feed, AI curation, reactions, voice search, uploads, notifications, chat, calls)",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "migrate": "node-pg-migrate -m migrations --migration-file-language sql",
+    "migrate:up": "node-pg-migrate up -m migrations",
+    "migrate:down": "node-pg-migrate down -m migrations",
+    "seed": "tsx src/core/db/seed.ts",
+    "seed:dev": "tsx src/core/db/seed.ts",
+    "smoke": "bash scripts/smoke.sh",
+    "migrate:module": "node scripts/migrate-module.js",
+    "migrate:all": "node scripts/migrate-module.js --all",
+    "test": "node --import tsx --test test/*.test.ts",
+    "test:mobile": "node --import tsx --test ../mobile/test/*.test.ts"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.0",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.0",
+    "node-pg-migrate": "^8.0.0",
+    "pg": "^8.16.0",
+    "ws": "^8.18.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/jsonwebtoken": "^9.0.9",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^22.15.0",
+    "@types/pg": "^8.11.11",
+    "@types/ws": "^8.18.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  }
+}

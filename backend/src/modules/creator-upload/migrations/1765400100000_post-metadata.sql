@@ -1,0 +1,11 @@
+-- Up Migration
+ALTER TABLE posts ADD COLUMN IF NOT EXISTS filter_id TEXT;
+ALTER TABLE posts ADD COLUMN IF NOT EXISTS ar_effect_id TEXT;
+ALTER TABLE posts ADD COLUMN IF NOT EXISTS background_id TEXT;
+ALTER TABLE posts ADD COLUMN IF NOT EXISTS music_track TEXT;
+
+-- Down Migration
+ALTER TABLE posts DROP COLUMN IF EXISTS music_track;
+ALTER TABLE posts DROP COLUMN IF EXISTS background_id;
+ALTER TABLE posts DROP COLUMN IF EXISTS ar_effect_id;
+ALTER TABLE posts DROP COLUMN IF EXISTS filter_id;

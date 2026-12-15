@@ -1,0 +1,44 @@
+# QICTOK local stack: PostgreSQL + Redis (optional) + backend API on http://localhost:4000
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: qictok
+      POSTGRES_PASSWORD: qictok
+      POSTGRES_DB: qictok
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qictok -d qictok"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    # Optional: reserved for sessions / live feed cache. The backend runs without it.
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  backend:
+    build: ./backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PORT: 4000
+      NODE_ENV: development
+      DATABASE_URL: postgres://qictok:qictok@postgres:5432/qictok
+      REDIS_URL: redis://redis:6379
+      JWT_ACCESS_SECRET: dev-access-secret-change-me
+      JWT_REFRESH_SECRET: dev-refresh-secret-change-me
+      SMS_PROVIDER: console
+      OTP_MOCK_CODE: "123456"
+      STT_PROVIDER: mock
+      EMOTION_CONFIDENCE_THRESHOLD: "0.8"
+    ports: ["4000:4000"]
+    # Applies pending migrations, then starts the API. Seed with:
+    #   docker compose exec backend npm run seed
+    command: sh -c "node scripts/migrate-module.js --all && node dist/server.js"
+
+volumes:
+  pgdata:

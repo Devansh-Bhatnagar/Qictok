@@ -395,14 +395,14 @@ export const FeedScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
           <RailButton
             svgIcon={
               <DislikeIcon
-                color={isDisliked ? '#FF7A59' : colors.text}
+                color={isDisliked ? '#3B9BFF' : colors.text}
                 size={21}
                 active={isDisliked}
               />
             }
             label={counts.dislikes > 0 ? formatMetric(counts.dislikes) : 'Dislike'}
-            active={isDisliked}
-            activeBorderColors={['#FF7A59', '#FF4D88']}
+            labelColor={isDisliked ? '#3B9BFF' : undefined}
+            active={false}
             onPress={() => toggleDislike(post.id)}
           />
 

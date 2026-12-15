@@ -7,6 +7,7 @@ interface RailButtonProps {
   icon?: string;
   svgIcon?: React.ReactNode;
   label: string;
+  labelColor?: string;
   active?: boolean;
   activeBorderColors?: (string | number)[];
   onPress?: () => void;
@@ -16,6 +17,7 @@ export const RailButton: React.FC<RailButtonProps> = ({
   icon,
   svgIcon,
   label,
+  labelColor,
   active = false,
   activeBorderColors,
   onPress,
@@ -51,7 +53,9 @@ export const RailButton: React.FC<RailButtonProps> = ({
           )}
         </LinearGradient>
       </LinearGradient>
-      <Text style={[styles.label, active && { color: colors.text }]}>{label}</Text>
+      <Text style={[styles.label, active && { color: colors.text }, labelColor ? { color: labelColor } : null]}>
+        {label}
+      </Text>
     </TouchableOpacity>
   );
 };

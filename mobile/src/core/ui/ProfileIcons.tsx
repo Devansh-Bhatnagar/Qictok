@@ -194,7 +194,6 @@ export const DislikeIcon: React.FC<IconProps> = ({ color = '#F5F7FF', size = 22,
     <Path
       d="M10 14.5V19.2C10 20.3 10.9 21 11.9 21C12.5 21 13 20.7 13.3 20.1L16.3 14.2V4.5H6.8C5.6 4.5 4.6 5.3 4.4 6.5L3.3 12.2C3.1 13.4 4 14.5 5.3 14.5H10Z"
       fill={active ? color : 'none'}
-      fillOpacity={active ? 0.25 : 0}
       stroke={color}
       strokeWidth={active ? 2 : 1.9}
       strokeLinecap="round"
